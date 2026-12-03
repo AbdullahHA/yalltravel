@@ -86,5 +86,26 @@ if(cal){const tabs=$("#calTabs"),list=$("#calList");
   list.innerHTML=CAL[m].map((d,k)=>`<li><b>${k+1}</b><div><h3>${esc(d[0])}</h3><p>${esc(d[1])}</p></div></li>`).join("");$("#calM").textContent=MONTHS[m]};
  tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.m)});show(nowM);
  const cb=tabs.querySelector('[aria-selected="true"]');if(cb)tabs.scrollLeft=cb.offsetLeft-tabs.clientWidth/2+cb.offsetWidth/2;}
+/* v4 hero slideshow with lazy images */
+const xh=document.querySelector(".xhero:not(.dx)");
+if(xh){const sl=[...xh.querySelectorAll(".sl")],cap=$("#xCap");let i=0;
+ const load=f=>{const im=f.querySelector("img");if(im.dataset.src){im.src=im.dataset.src;im.removeAttribute("data-src")}};
+ const show=n=>{load(sl[n]);load(sl[(n+1)%sl.length]);sl.forEach((f,k)=>f.classList.toggle("on",k===n));if(cap){cap.href=sl[n].dataset.k+".html";cap.querySelector("b").textContent=sl[n].dataset.n}};
+ sl.forEach(f=>f.querySelector("img").addEventListener("error",()=>{f.remove()}));
+ addEventListener("load",()=>load(sl[1]));
+ if(sl.length>1&&!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{const L=xh.querySelectorAll(".sl");if(!L.length){xh.classList.add("noimg");return}sl.length=0;sl.push(...L);i=(i+1)%sl.length;show(i)},6000);}
+/* v4 finder */
+const fd=$("#finder");
+if(fd){const tabs=[...fd.querySelectorAll(".ftabs button")],ps=[...fd.querySelectorAll(".fp")];
+ tabs.forEach(b=>b.addEventListener("click",()=>{tabs.forEach(x=>x.setAttribute("aria-selected",x===b));ps.forEach(p=>p.classList.toggle("on",p.dataset.p===b.dataset.t))}));
+ const dsel=$("#fDest"),go=$("#fGo");dsel.addEventListener("change",()=>{go.href=dsel.value});
+ const ms=$("#fMon"),sug=$("#fSug");ms.value=String(nowM);
+ const sh=()=>{sug.innerHTML=CAL[+ms.value].map(d=>`<li><b>${esc(d[0])}</b>${esc(d[1])}</li>`).join("")};ms.addEventListener("change",sh);sh();
+ const ff=$("#fFrom"),ft=$("#fTo"),fa=$("#fAmt"),fo=$("#fOut");
+ const o=CUR.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("");ff.innerHTML=o;ft.innerHTML=o;ff.value="SAR";ft.value="EGP";
+ const fc=()=>{const a=parseFloat(String(fa.value).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)))||0;const v=a*RATES[ft.value]/RATES[ff.value];fo.textContent=v.toLocaleString("ar-SA-u-nu-latn",{maximumFractionDigits:2})+" "+CUR.find(c=>c[0]===ft.value)[1]};
+ [ff,ft,fa].forEach(e=>e.addEventListener("input",fc));fc();
+ fetch("https://open.er-api.com/v6/latest/USD").then(r=>r.json()).then(j=>{if(j&&j.rates){CUR.forEach(c=>{if(typeof j.rates[c[0]]==="number")RATES[c[0]]=j.rates[c[0]]});fc()}}).catch(()=>{});}
+
 }
 {const g=document.getElementById("gal");if(g){const t=()=>{const f=[...g.querySelectorAll(".gi")];if(f.length&&f.every(x=>x.hidden||x.querySelector("[data-ph]")?.hidden))g.hidden=true;f.forEach(x=>{if(x.querySelector("[data-ph]")?.hidden)x.hidden=true})};g.querySelectorAll("img").forEach(i=>i.addEventListener("error",()=>setTimeout(t,0)));t();addEventListener("load",t);setTimeout(t,6000)}}
