@@ -45,12 +45,22 @@ if(wx){
  const drawBars=c=>{const mx=Math.max(...c[3]),mn=Math.min(...c[3]);bars.innerHTML=c[3].map((t,k)=>`<div class="mb${k===nowM?" cur":""}"><span>${t}°</span><i style="height:${Math.round(18+(t-mn)/(mx-mn||1)*92)}px"></i><small>${MONTHS[k].slice(0,3)}</small></div>`).join("")};
  const liveTemp=(lat,lon,name)=>fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m`).then(r=>r.json()).then(j=>{const t=j?.current?.temperature_2m;if(typeof t!=="number")throw 0;big.textContent=Math.round(t)+"°";lbl.textContent="الآن في "+name;msg.textContent="درجة حرارة مباشرة.";});
  const pick=()=>{const c=CITY[+sel.value];drawBars(c);big.textContent=c[3][nowM]+"°";lbl.textContent=`متوسط العظمى في ${c[0]} خلال ${MONTHS[nowM]}`;msg.textContent="";liveTemp(c[1],c[2],c[0]).catch(()=>{msg.textContent="متوسطات شهرية تقريبية للعظمى."})};
- sel.addEventListener("change",pick);pick();
+ sel.addEventListener("change",()=>{if(sel.value!=="geo")pick()});pick();
+ const GEO_OPT="geo";
+ const rev=(lat,lon)=>fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=ar`).then(r=>r.json()).then(j=>j.city||j.locality||j.principalSubdivision||"موقعك").catch(()=>"موقعك");
+ const week=(lat,lon)=>fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=temperature_2m_max&timezone=auto&forecast_days=7`).then(r=>r.json()).then(j=>{const d=j?.daily;if(!d)return;const mx=Math.max(...d.temperature_2m_max),mn=Math.min(...d.temperature_2m_max);const DN=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+  bars.innerHTML=d.time.map((t,k)=>{const v=Math.round(d.temperature_2m_max[k]);return `<div class="mb${k===0?" cur":""}"><span>${v}°</span><i style="height:${Math.round(18+(d.temperature_2m_max[k]-mn)/(mx-mn||1)*92)}px"></i><small>${k===0?"اليوم":DN[new Date(t+"T12:00").getDay()]}</small></div>`}).join("")}).catch(()=>{});
  $("#wGeo").addEventListener("click",()=>{
   msg.textContent="نطلب إذنك لمعرفة موقعك...";
   if(!navigator.geolocation){msg.textContent="متصفحك ما يدعم تحديد الموقع، اختر مدينة من القائمة.";return}
-  navigator.geolocation.getCurrentPosition(p=>{liveTemp(p.coords.latitude.toFixed(2),p.coords.longitude.toFixed(2),"موقعك").catch(()=>{msg.textContent="حددنا موقعك لكن تعذر جلب الحرارة الآن، جرّب بعد قليل."})},
-   ()=>{msg.textContent="ما وصلنا إذن الموقع. تقدر تختار مدينتك من القائمة."},{timeout:9000});
+  navigator.geolocation.getCurrentPosition(async p=>{
+   const lat=p.coords.latitude.toFixed(2),lon=p.coords.longitude.toFixed(2);
+   const name=await rev(lat,lon);
+   let o=sel.querySelector(`option[value="${GEO_OPT}"]`);if(!o){o=document.createElement("option");o.value=GEO_OPT;sel.prepend(o)}
+   o.textContent="📍 "+name;sel.value=GEO_OPT;
+   liveTemp(lat,lon,name).then(()=>{msg.textContent="درجة حرارة مباشرة لموقعك، والأعمدة توقعات الأيام السبعة القادمة."}).catch(()=>{msg.textContent="حددنا موقعك لكن تعذر جلب الحرارة الآن، جرّب بعد قليل."});
+   week(lat,lon);
+  },()=>{msg.textContent="ما وصلنا إذن الموقع. تقدر تختار مدينتك من القائمة."},{timeout:9000});
   setTimeout(()=>{if(msg.textContent.startsWith("نطلب"))msg.textContent="ما وصلنا إذن الموقع. تقدر تختار مدينتك من القائمة."},10000);
  });
 }
