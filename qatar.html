@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>قطر | يلا نسافر</title>
+<meta name="description" content="قطر: أجمل الأماكن وأفضل وقت للزيارة ونصائح قبل السفر.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="y-blue.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav"><div class="in"><a class="logo" href="index.html"><img src="y-blue.png" alt="">يلا نسافر</a><ul><li><a href="index.html#dest" aria-current=page>الوجهات</a></li><li><a href="news.html">أخبار السفر</a></li><li><a href="index.html#cal">تقويم السفر</a></li><li><a href="index.html#tools">أدوات المسافر</a></li><li><a href="guide.html">دليل المسافر</a></li></ul><a class="btn sm" href="index.html#ads">تعاون معنا</a></div></header>
+
+<section class="band dhero"><div class="in">
+<div><div class="crumb"><a href="index.html#dest">الوجهات</a> / قطر</div><h1>قطر</h1><p class="tg">ثقافة على الخليج</p><p class="lead">متاحف عالمية وأسواق تراثية وكورنيش على البحر، وصحراء تلتقي فيها الكثبان بالبحر. قطر رحلة قصيرة مليانة تفاصيل.</p></div>
+<img class="dcov" src="img/qatar/1.webp" alt=""><div class="facts"><div><small>أفضل وقت</small><b>نوفمبر إلى مارس</b></div><div><small>العملة</small><b>الريال القطري</b></div><div><small>أشهر أكلة</small><b>المجبوس</b></div></div>
+</div></section>
+<section class="phband"><figure class="photo" data-ph><img src="https://images.unsplash.com/photo-1642331650537-84e9fa8cad5e?auto=format&fit=crop&w=1800&q=80" alt="" onerror="var g=this.closest('.gi')||this.closest('[data-ph]');g.hidden=true"><figcaption>تصوير <a href="https://unsplash.com/@shahaz?utm_source=yalltravel&utm_medium=referral">Shahaz Wangare</a> عبر <a href="https://unsplash.com/?utm_source=yalltravel&utm_medium=referral">Unsplash</a></figcaption></figure></section>
+
+<section class="band"><div class="in">
+<div class="head"><div><h2>خمس محطات لا تفوتك</h2></div></div>
+<div class="stops"><div class="stop"><b>1</b><div><h3>كورنيش الدوحة</h3><p>ممشى طويل على البحر مع إطلالة على أبراج الخليج الغربي.</p></div></div><div class="stop"><b>2</b><div><h3>سوق واقف</h3><p>سوق تراثي بأزقته ومطاعمه ومحلات البهارات والعطور.</p></div></div><div class="stop"><b>3</b><div><h3>متحف الفن الإسلامي</h3><p>تحفة معمارية على البحر تضم مقتنيات من قرون مختلفة.</p></div></div><div class="stop"><b>4</b><div><h3>الحي الثقافي كتارا</h3><p>مسرح ومعارض وشاطئ وفعاليات طوال السنة.</p></div></div><div class="stop"><b>5</b><div><h3>خور العديد</h3><p>البحر الداخلي حيث تلتقي الكثبان الرملية بمياه الخليج.</p></div></div></div>
+</div></section>
+<section class="band tint"><div class="in">
+<div class="head"><div><h2>جهّز رحلتك إلى قطر</h2><p class="lead">حوّل ميزانيتك إلى الريال القطري، وشوف حرارة الدوحة في كل شهر.</p></div></div>
+<div class="tools">
+<div class="tool" id="conv" data-from="SAR" data-to="QAR">
+<h3><svg viewBox="0 0 36 36"><rect width="36" height="36" fill="#1359D3"/><path d="M9 13h16l-4-4M27 23H11l4 4" stroke="#fff" stroke-width="3" fill="none"/></svg>محوّل العملات</h3>
+<div class="fld"><label for="cAmt">المبلغ</label><input id="cAmt" inputmode="decimal" value="1000"></div>
+<div class="pair"><div class="fld"><label for="cFrom">من</label><select id="cFrom"></select></div><button class="swap" id="cSwap" type="button" aria-label="تبديل العملتين">⇄</button><div class="fld"><label for="cTo">إلى</label><select id="cTo"></select></div></div>
+<div class="res"><b id="cOut">—</b><small id="cRate"></small></div>
+<p class="note" id="cNote"></p>
+</div>
+<div class="tool" id="wx" data-city="الدوحة">
+<h3><svg viewBox="0 0 36 36"><rect width="36" height="36" fill="#1359D3"/><circle cx="18" cy="18" r="7" fill="#FFC83D"/><path d="M18 4v5M18 27v5M4 18h5M27 18h5M8 8l3.5 3.5M24.5 24.5 28 28M28 8l-3.5 3.5M11.5 24.5 8 28" stroke="#FFC83D" stroke-width="2.5"/></svg>درجة الحرارة</h3>
+<div class="wtop"><div class="wnow" id="wNow">—</div><p id="wLbl"></p></div>
+<div class="wrow"><div class="fld"><label for="wCity">اختر مدينة</label><select id="wCity"></select></div><button class="btn ghost" id="wGeo" type="button">حرارة موقعي</button></div>
+<div class="mbars" id="wBars" aria-label="متوسط درجة الحرارة العظمى لكل شهر"></div>
+<p class="note" id="wMsg"></p>
+</div>
+</div>
+</div></section>
+<section class="band"><div class="in">
+<div class="head"><div><h2>وجهات ثانية</h2></div></div>
+<div class="next"><a href="egypt.html"><img src="img/egypt/1.webp" alt="" loading="lazy"><span>مصر</span></a><a href="alula.html"><img src="img/alula/1.webp" alt="" loading="lazy"><span>العلا</span></a><a href="jordan.html"><img src="img/jordan/1.webp" alt="" loading="lazy"><span>الأردن</span></a><a href="morocco.html"><img src="img/morocco/1.webp" alt="" loading="lazy"><span>المغرب</span></a><a href="oman.html"><img src="img/oman/1.webp" alt="" loading="lazy"><span>عُمان</span></a></div>
+</div></section>
+<footer><div class="in"><div class="top">
+<div><a class="logo" href="index.html"><img src="y-white.png" alt="">يلا نسافر</a><p>منصة سياحية لكل المسافرين العرب. نستكشف معًا أجمل الوجهات العربية، ونشارككم أخبار السفر ونصائحه.</p></div>
+<div><h4>الوجهات</h4><ul><li><a href="egypt.html">مصر</a></li><li><a href="alula.html">العلا</a></li><li><a href="jordan.html">الأردن</a></li><li><a href="morocco.html">المغرب</a></li><li><a href="oman.html">عُمان</a></li><li><a href="lebanon.html">لبنان</a></li><li><a href="tunisia.html">تونس</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="bahrain.html">البحرين</a></li></ul></div>
+<div><h4>تابعنا</h4><ul><li><a href="https://www.snapchat.com/add/yalltravel">سناب شات</a></li><li><a href="https://www.tiktok.com/@wynmsafer">تيك توك</a></li><li><a href="https://www.instagram.com/yalltravel_/">إنستقرام</a></li><li><a href="https://x.com/YallTravel">إكس</a></li><li><a href="https://www.threads.net/@yalltravel_">ثريدز</a></li><li><a href="https://www.youtube.com/@yalltravell">يوتيوب</a></li></ul></div>
+</div><div class="bot"><span>© 2026 يلا نسافر. جميع الحقوق محفوظة.</span><span>إحدى منصات يلا ميديا</span></div></div></footer>
+<script src="app.js"></script>
+</body>
+</html>

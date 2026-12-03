@@ -1,0 +1,80 @@
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const nowM=new Date().getMonth();
+
+/* hero phone slideshow */
+const scr=$(".phone .scr");
+if(scr){const im=[...scr.querySelectorAll("img")],bars=[...scr.querySelectorAll(".bars i")];let i=0;
+ const show=n=>{im.forEach((x,k)=>x.classList.toggle("on",k===n));bars.forEach((x,k)=>x.classList.toggle("on",k<=n))};
+ show(0);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{i=(i+1)%im.length;show(i)},3200);}
+
+/* story reel buttons */
+const reel=$(".reel");
+if(reel){const step=d=>{const w=reel.firstElementChild.getBoundingClientRect().width+20;reel.scrollBy({left:d*w,behavior:"smooth"})};
+ $("#rPrev")?.addEventListener("click",()=>step(1));$("#rNext")?.addEventListener("click",()=>step(-1));
+ reel.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});}
+
+/* currency converter: tries live rates, falls back to approximate built-in rates */
+const CUR=[["SAR","ريال سعودي",3.75],["AED","درهم إماراتي",3.6725],["KWD","دينار كويتي",0.307],["QAR","ريال قطري",3.64],["BHD","دينار بحريني",0.376],["OMR","ريال عماني",0.3845],["JOD","دينار أردني",0.709],["EGP","جنيه مصري",49.5],["MAD","درهم مغربي",9.2],["TND","دينار تونسي",2.95],["IQD","دينار عراقي",1310],["LBP","ليرة لبنانية",89500],["USD","دولار أمريكي",1],["EUR","يورو",0.86],["GBP","جنيه إسترليني",0.75],["TRY","ليرة تركية",42]];
+let RATES=Object.fromEntries(CUR.map(c=>[c[0],c[2]])),live=false;
+const conv=$("#conv");
+if(conv){
+ const from=$("#cFrom"),to=$("#cTo"),amt=$("#cAmt"),out=$("#cOut"),note=$("#cNote");
+ const opts=CUR.map(c=>`<option value="${c[0]}">${c[1]} (${c[0]})</option>`).join("");
+ from.innerHTML=opts;to.innerHTML=opts;from.value=conv.dataset.from||"SAR";to.value=conv.dataset.to||"EGP";
+ const fmt=n=>n.toLocaleString("ar-SA-u-nu-latn",{maximumFractionDigits:n<10?3:2});
+ const calc=()=>{const a=parseFloat(String(amt.value).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)))||0;const r=RATES[to.value]/RATES[from.value];
+  out.textContent=`${fmt(a*r)} ${CUR.find(c=>c[0]===to.value)[1]}`;
+  $("#cRate").textContent=`1 ${from.value} = ${fmt(r)} ${to.value}`;
+  note.textContent=live?"أسعار مباشرة محدّثة اليوم.":"أسعار تقريبية للاسترشاد، وتتحدث تلقائياً من مصدر مباشر متى توفر الاتصال.";};
+ [from,to,amt].forEach(e=>e.addEventListener("input",calc));
+ $("#cSwap").addEventListener("click",()=>{const t=from.value;from.value=to.value;to.value=t;calc()});
+ calc();
+ fetch("https://open.er-api.com/v6/latest/USD").then(r=>r.json()).then(j=>{if(j&&j.rates){CUR.forEach(c=>{if(typeof j.rates[c[0]]==="number")RATES[c[0]]=j.rates[c[0]]});live=true;calc()}}).catch(()=>{});
+}
+
+/* weather: monthly average highs built in, live temperature from the viewer's location when allowed */
+const CITY=[["القاهرة",30.04,31.24,[19,21,24,28,32,34,35,35,33,30,25,21]],["العلا",26.61,37.92,[22,25,29,34,38,41,41,41,39,34,28,23]],["عمّان",31.95,35.93,[12,14,17,22,27,30,32,32,30,26,19,14]],["مراكش",31.63,-8.01,[19,20,23,25,29,33,37,37,32,28,23,20]],["مسقط",23.59,58.41,[25,26,29,34,39,40,38,36,35,34,30,27]],["بيروت",33.89,35.5,[17,18,20,23,26,29,31,32,30,27,23,19]],["دبي",25.2,55.27,[24,25,28,33,37,39,41,41,38,35,30,26]],["جدة",21.54,39.17,[29,29,31,33,35,36,38,38,36,35,33,30]],["أبها",18.22,42.5,[19,21,23,25,28,30,30,30,29,25,22,20]],["تونس",36.8,10.18,[16,17,19,22,26,30,33,33,30,26,21,17]],["صلالة",17.02,54.09,[28,29,31,32,33,31,28,27,29,31,31,29]],["الدوحة",25.29,51.53,[22,23,27,32,38,41,42,41,39,35,29,24]],["المنامة",26.23,50.59,[20,21,25,29,34,36,38,38,36,33,27,22]]];
+const wx=$("#wx");
+if(wx){
+ const sel=$("#wCity"),bars=$("#wBars"),big=$("#wNow"),lbl=$("#wLbl"),msg=$("#wMsg");
+ sel.innerHTML=CITY.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join("");
+ sel.value=String(Math.max(0,CITY.findIndex(c=>c[0]===wx.dataset.city)));
+ const drawBars=c=>{const mx=Math.max(...c[3]),mn=Math.min(...c[3]);bars.innerHTML=c[3].map((t,k)=>`<div class="mb${k===nowM?" cur":""}"><span>${t}°</span><i style="height:${Math.round(18+(t-mn)/(mx-mn||1)*92)}px"></i><small>${MONTHS[k].slice(0,3)}</small></div>`).join("")};
+ const liveTemp=(lat,lon,name)=>fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m`).then(r=>r.json()).then(j=>{const t=j?.current?.temperature_2m;if(typeof t!=="number")throw 0;big.textContent=Math.round(t)+"°";lbl.textContent="الآن في "+name;msg.textContent="درجة حرارة مباشرة.";});
+ const pick=()=>{const c=CITY[+sel.value];drawBars(c);big.textContent=c[3][nowM]+"°";lbl.textContent=`متوسط العظمى في ${c[0]} خلال ${MONTHS[nowM]}`;msg.textContent="";liveTemp(c[1],c[2],c[0]).catch(()=>{msg.textContent="متوسطات شهرية تقريبية للعظمى."})};
+ sel.addEventListener("change",pick);pick();
+ $("#wGeo").addEventListener("click",()=>{
+  msg.textContent="نطلب إذنك لمعرفة موقعك...";
+  if(!navigator.geolocation){msg.textContent="متصفحك ما يدعم تحديد الموقع، اختر مدينة من القائمة.";return}
+  navigator.geolocation.getCurrentPosition(p=>{liveTemp(p.coords.latitude.toFixed(2),p.coords.longitude.toFixed(2),"موقعك").catch(()=>{msg.textContent="حددنا موقعك لكن تعذر جلب الحرارة الآن، جرّب بعد قليل."})},
+   ()=>{msg.textContent="ما وصلنا إذن الموقع. تقدر تختار مدينتك من القائمة."},{timeout:9000});
+  setTimeout(()=>{if(msg.textContent.startsWith("نطلب"))msg.textContent="ما وصلنا إذن الموقع. تقدر تختار مدينتك من القائمة."},10000);
+ });
+}
+
+/* travel calendar */
+const CAL=[
+ [["العلا","شتاء معتدل ومهرجانات"],["الأقصر وأسوان","أجمل جو لجولات المعابد والنيل"],["مسقط","بحر هادئ وجو لطيف"],["دبي","فعاليات الشتاء والجو المثالي"]],
+ [["مراكش","شمس دافئة قبل حر الصيف"],["العلا","ليالي النجوم والتخييم"],["الغردقة","غوص بمياه صافية"],["الجبل الأخضر","برودة جبلية منعشة"]],
+ [["البتراء","ربيع وأزهار على الطريق"],["شفشاون","أزقة زرقاء بجو معتدل"],["فاس","مدينة عتيقة بلا زحام"],["العلا","آخر أيام الموسم"]],
+ [["الأردن","أفضل شهر لوادي رم والبتراء"],["لبنان","ربيع أخضر بين الجبل والبحر"],["تونس","شواطئ هادئة قبل الموسم"],["مراكش","حدائق مزهرة"]],
+ [["لبنان","جو لطيف ومهرجانات"],["فاس","ربيع المدن العتيقة"],["العقبة","بحر دافئ قبل الصيف"],["تونس","جربة وسيدي بو سعيد"]],
+ [["الساحل الشمالي","بداية صيف المتوسط"],["أبها","جو بارد وضباب"],["طنجة","نسمات البحرين"],["جبال لبنان","قرى مصيف باردة"]],
+ [["صلالة","موسم خريف ظفار والضباب"],["أبها","مصيف جبلي"],["الساحل الشمالي","ذروة موسم الشواطئ"],["أكادير","شمس الأطلسي المعتدلة"]],
+ [["صلالة","خضرة وشلالات"],["الطائف","جو معتدل وورد"],["الساحل الشمالي","عطلات الصيف"],["طنجة","بحر وأمسيات طويلة"]],
+ [["لبنان","بحر دافئ وزحام أقل"],["الإسكندرية","نهاية الصيف بهدوء"],["العقبة","غوص بمياه دافئة"],["صلالة","آخر أيام الخريف"]],
+ [["الأردن","خريف مثالي للمشي"],["العلا","بداية الموسم"],["مراكش","جو معتدل"],["الغردقة","بحر دافئ وجو ألطف"]],
+ [["الأقصر","بداية موسم المعابد"],["مرزوكة","ليالي الصحراء الذهبية"],["مسقط","بداية الشتاء العماني"],["العلا","فعاليات الموسم"]],
+ [["العلا","شتاء الصحراء"],["أسوان","شمس دافئة على النيل"],["دبي","احتفالات نهاية السنة"],["الجبل الأخضر","ليالي باردة"]]];
+const cal=$("#cal");
+if(cal){const tabs=$("#calTabs"),list=$("#calList");
+ tabs.innerHTML=MONTHS.map((m,i)=>`<button type="button" role="tab" data-m="${i}" aria-selected="${i===nowM}">${m}</button>`).join("");
+ const show=m=>{tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.m==m));
+  list.innerHTML=CAL[m].map((d,k)=>`<li><b>${k+1}</b><div><h3>${esc(d[0])}</h3><p>${esc(d[1])}</p></div></li>`).join("");$("#calM").textContent=MONTHS[m]};
+ tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.m)});show(nowM);
+ const cb=tabs.querySelector('[aria-selected="true"]');if(cb)tabs.scrollLeft=cb.offsetLeft-tabs.clientWidth/2+cb.offsetWidth/2;}
+}
+{const g=document.getElementById("gal");if(g){const t=()=>{const f=[...g.querySelectorAll(".gi")];if(f.length&&f.every(x=>x.hidden||x.querySelector("[data-ph]")?.hidden))g.hidden=true;f.forEach(x=>{if(x.querySelector("[data-ph]")?.hidden)x.hidden=true})};g.querySelectorAll("img").forEach(i=>i.addEventListener("error",()=>setTimeout(t,0)));t();addEventListener("load",t);setTimeout(t,6000)}}
