@@ -109,3 +109,4 @@ if(fd){const tabs=[...fd.querySelectorAll(".ftabs button")],ps=[...fd.querySelec
 
 }
 {const g=document.getElementById("gal");if(g){const t=()=>{const f=[...g.querySelectorAll(".gi")];if(f.length&&f.every(x=>x.hidden||x.querySelector("[data-ph]")?.hidden))g.hidden=true;f.forEach(x=>{if(x.querySelector("[data-ph]")?.hidden)x.hidden=true})};g.querySelectorAll("img").forEach(i=>i.addEventListener("error",()=>setTimeout(t,0)));t();addEventListener("load",t);setTimeout(t,6000)}}
+{const n=document.querySelector(".nav.over");if(n){const f=()=>n.classList.toggle("solid",scrollY>60);f();addEventListener("scroll",f,{passive:true})}}
