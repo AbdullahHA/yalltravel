@@ -516,3 +516,12 @@ body.lock{overflow:hidden}
 .prt{position:relative;min-height:150px}
 .prt img{height:80px;max-width:86%}
 @media(max-width:600px){.prt{min-height:130px}.prt img{height:64px}}
+/* floating whatsapp + to top */
+.fwa{position:fixed;z-index:60;bottom:max(18px,env(safe-area-inset-bottom));left:18px;width:56px;height:56px;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 10px 30px -8px rgba(0,0,0,.45);transition:transform .25s}
+@media(hover:hover){.fwa:hover{transform:translateY(-3px)}}
+.totop{position:fixed;z-index:60;bottom:max(18px,env(safe-area-inset-bottom));left:84px;width:48px;height:48px;margin-top:4px;display:grid;place-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s,transform .25s}
+.totop.on{opacity:1;pointer-events:auto;transform:none}
+body.lock .fwa,body.lock .totop{display:none}
+@media(max-width:600px){.fwa{width:52px;height:52px;left:14px}.totop{left:76px;width:44px;height:44px}}
+.nf .xtxt h1{font-size:clamp(44px,7vw,88px)}
+.btn.ghost.light{color:#fff;border-color:rgba(255,255,255,.7);background:transparent}

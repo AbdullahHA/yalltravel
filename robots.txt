@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /yalla-preview/
+Sitemap: https://travel.yalla.com.sa/sitemap.xml

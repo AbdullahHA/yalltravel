@@ -123,3 +123,5 @@ var t='السلام عليكم، أبي أتعاون مع يلا نسافر\nا�
 window.open('https://wa.me/966555362696?text='+encodeURIComponent(t),'_blank','noopener')})})();
 /* blog filter */
 (function(){var c=document.querySelector('.bchips');if(!c)return;c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;c.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});var f=b.dataset.f;document.querySelectorAll('.bgrid .bcard').forEach(function(a){a.style.display=(f==='all'||a.dataset.c===f)?'':'none'})})})();
+/* to top */
+(function(){var b=document.querySelector('.totop');if(!b)return;var f=function(){b.classList.toggle('on',scrollY>700)};addEventListener('scroll',f,{passive:true});f();b.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})})})();
