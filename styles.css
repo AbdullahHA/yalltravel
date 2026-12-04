@@ -466,3 +466,12 @@ body.lock{overflow:hidden}
 .prt.nol b{font-size:22px;line-height:1.3;margin-top:22px}
 @media(max-width:980px){.ptgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.ptgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.prt{min-height:150px}.prt:last-child{grid-column:1/-1}}
+/* theme toggle */
+.tgl{background:none;border:1px solid var(--line);width:44px;height:44px;display:grid;place-items:center;cursor:pointer;color:var(--ink);margin-inline-start:10px;flex:none;transition:background .2s,color .2s}
+@media(hover:hover){.tgl:hover{background:var(--blue);border-color:var(--blue);color:#fff}}
+.nav.over:not(.solid) .tgl{color:#fff;border-color:rgba(255,255,255,.5)}
+.tgl .i-sun{display:none}
+:root[data-theme=dark] .tgl .i-sun{display:block}:root[data-theme=dark] .tgl .i-moon{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tgl .i-sun{display:block}:root:not([data-theme=light]) .tgl .i-moon{display:none}}
+.nav .in{align-items:center}
+@media(max-width:860px){.tgl{margin-inline-start:auto;margin-inline-end:8px}.nav.open .tgl{color:#fff!important;border-color:rgba(255,255,255,.4)!important}}
