@@ -417,3 +417,9 @@ footer .top p{opacity:.8}
 @media(max-width:1000px){.gstops{grid-template-columns:repeat(2,minmax(0,1fr))}.cta .in{grid-template-columns:minmax(0,1fr);gap:36px}footer .top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}
 @media(max-width:860px){.next{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.gstops{grid-template-columns:minmax(0,1fr)}.ctag a{padding:12px;gap:10px}.ctag svg{width:22px;height:22px}.ctag b{font-size:15px}.ctag small{font-size:11px}.cta{padding:80px 16px}footer .top{grid-template-columns:minmax(0,1fr)!important}.stats>div+div{padding-right:12px}.stats>div{padding-left:8px}}
+/* credit: small icon, expands on tap/hover */
+.sl figcaption{font-size:0;display:flex;align-items:center;gap:8px;cursor:pointer;color:rgba(255,255,255,.85);text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.sl figcaption::before{content:"©";flex:none;display:grid;place-items:center;width:24px;height:24px;font-size:13px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+.sl figcaption a{text-decoration:none;color:#fff}
+.sl figcaption:hover,.sl figcaption.show{font-size:11px}
+.sl figcaption:hover::before,.sl figcaption.show::before{font-size:13px}
