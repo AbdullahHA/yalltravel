@@ -60,6 +60,14 @@ h3{font-size:22px;line-height:1.35;font-weight:700}
 .nav.solid .mnu{color:var(--ink);border-color:var(--line)}
 .mnu span,.mnu span::before,.mnu span::after{display:block;width:20px;height:2px;background:currentColor;position:relative;content:"";transition:transform .25s}
 .mnu span::before{position:absolute;top:-6px}.mnu span::after{position:absolute;top:6px}
+.tg{background:none;border:1px solid rgba(255,255,255,.55);color:#fff;width:46px;height:46px;display:grid;place-items:center;cursor:pointer;transition:background .25s}
+.tg:hover{background:rgba(255,255,255,.15)}
+.nav.solid .tg{color:var(--ink);border-color:var(--line)}
+.tg .sun{display:none}
+:root[data-theme=dark] .tg .sun{display:block}:root[data-theme=dark] .tg .moon{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tg .sun{display:block}:root:not([data-theme=light]) .tg .moon{display:none}}
+:root[data-theme=dark] .nav.solid .logo .w{display:block}:root[data-theme=dark] .nav.solid .logo .p{display:none}
+@media(max-width:1020px){.tg{margin-right:auto}.mnu{margin-right:0!important}.nav.open .tg{color:#fff;border-color:rgba(255,255,255,.4)}}
 .mx{display:none}
 
 /* hero */
@@ -147,12 +155,13 @@ h3{font-size:22px;line-height:1.35;font-weight:700}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
 .tags span{font-size:14px;font-weight:700;background:var(--tint);padding:4px 12px}
 .ctitle{margin-top:clamp(48px,6vw,72px);font-size:18px;color:var(--soft)}
-.marq{overflow:hidden;border-block:1px solid var(--line);margin-top:16px;background:#fff}
+.marq{overflow:hidden;margin-top:16px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .track{display:flex;width:max-content;animation:mq 38s linear infinite}
-.track>div,.dup>div{flex:0 0 220px;height:110px;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;font-weight:900;font-size:18px;color:#14102A;border-left:1px solid #eee}
+.track{gap:14px}.dup{gap:14px;margin-right:14px}.track>div,.dup>div{flex:0 0 250px;height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:20px 24px;text-align:center;background:#fff;border:1px solid #ece8f6;color:#14102A}
+.track b,.dup b{font-weight:900;font-size:21px;line-height:1.3}.track small,.dup small{font-size:13px;color:#6b6683}
 .dup{display:flex}
-.track img{max-height:52px;width:auto;max-width:150px;filter:grayscale(1);opacity:.8;transition:filter .3s,opacity .3s}
-.track>div:hover img,.dup>div:hover img{filter:none;opacity:1}
+.track img{max-height:66px;width:auto;max-width:170px;object-fit:contain}
+
 .marq:hover .track{animation-play-state:paused}
 
 /* steps */
@@ -266,6 +275,7 @@ footer .bot a{color:rgba(255,255,255,.75)}
 <a class="logo" href="#top" aria-label="يلا للتسويق"><img class="w" src="img/yalla-logo-white.svg" alt="يلا"><img class="p" src="img/yalla-logo-purple.svg" alt=""></a>
 <ul><li><a href="#about">من نحن</a></li><li><a href="#services">خدماتنا</a></li><li><a href="#work">أعمالنا</a></li><li><a href="#media">يلا ميديا</a></li><li><a href="#plans">الباقات</a></li><li><a href="#contact">تواصل معنا</a></li></ul>
 <a class="btn lime" href="https://wa.me/966555362696">تواصل عبر واتساب</a>
+<button class="tg" id="tg" type="button" aria-label="تبديل الوضع الليلي والنهاري"><svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" stroke="currentColor" stroke-width="2"/></svg></button>
 <button class="mnu" type="button" aria-label="القائمة" aria-expanded="false"><span></span></button>
 </div>
 <div class="mx">
@@ -350,7 +360,7 @@ footer .bot a{color:rgba(255,255,255,.75)}
 <article class="case rv"><span class="who">راحتك للصيانة والتشغيل</span><h3>هوية جديدة وحضور متكامل</h3><p>صممنا الهوية الجديدة والملف التعريفي والموقع، وندير الحسابات بمحتوى شهري.</p><div class="tags"><span>هوية</span><span>موقع</span><span>إدارة حسابات</span></div></article>
 <article class="case rv d1"><span class="who">مكتب عبدالله الحقباني للمحاماة</span><h3>حضور رقمي بنبرة قانونية رصينة</h3><p>الموقع والتصاميم وخطة المحتوى والتقرير السنوي، بلغة تناسب مكتب محاماة.</p><div class="tags"><span>موقع</span><span>تقرير سنوي</span><span>محتوى</span></div></article>
 </div>
-<h3 class="ctitle">وثقوا فينا</h3><div class="marq" aria-label="من عملائنا"><div class="track"><div><img src="img/nasel.png" alt="نصل العقارية"></div><div><img src="img/amathel.svg" alt="أماثل العقارية"></div><div><img src="img/rahtak.png" alt="راحتك"></div><div>مكتب الحقباني للمحاماة</div><div>إكسير العربية للمقاولات</div><div>الباهر للاستشارات الهندسية</div><div>يلا بادل</div><div>منتجع وصل</div><span aria-hidden="true" class="dup"><div><img src="img/nasel.png" alt=""></div><div><img src="img/amathel.svg" alt=""></div><div><img src="img/rahtak.png" alt=""></div><div>مكتب الحقباني للمحاماة</div><div>إكسير العربية للمقاولات</div><div>الباهر للاستشارات الهندسية</div><div>يلا بادل</div><div>منتجع وصل</div></span></div></div>
+<h3 class="ctitle">وثقوا فينا</h3><div class="marq" aria-label="من عملائنا"><div class="track"><div><img src="img/nasel.png" alt="نصل العقارية"></div><div><img src="img/amathel.svg" alt="أماثل العقارية"></div><div><img src="img/rahtak.png" alt="راحتك للصيانة والتشغيل"></div><div><b>الحقباني</b><small>للمحاماة</small></div><div><b>إكسير العربية</b><small>للمقاولات</small></div><div><b>الباهر</b><small>للاستشارات الهندسية</small></div><div><b>يلا بادل</b><small>رياضة وترفيه</small></div><div><b>منتجع وصل</b><small>ضيافة</small></div><span aria-hidden="true" class="dup"><div><img src="img/nasel.png" alt="" data-a="نصل العقارية"></div><div><img src="img/amathel.svg" alt="" data-a="أماثل العقارية"></div><div><img src="img/rahtak.png" alt="" data-a="راحتك للصيانة والتشغيل"></div><div><b>الحقباني</b><small>للمحاماة</small></div><div><b>إكسير العربية</b><small>للمقاولات</small></div><div><b>الباهر</b><small>للاستشارات الهندسية</small></div><div><b>يلا بادل</b><small>رياضة وترفيه</small></div><div><b>منتجع وصل</b><small>ضيافة</small></div></span></div></div>
 </div></section>
 
 <section class="band pband" id="how" style="--bgimg:url(https://images.unsplash.com/photo-1663900108404-a05e8bf82cda?auto=format&fit=crop&w=2000&q=80)"><div class="in">
@@ -420,6 +430,8 @@ footer .bot a{color:rgba(255,255,255,.75)}
 <div class="bot"><span>© 2026 شركة يلا بلان للتسويق. السجل التجاري 7037346769 · ترخيص الهيئة العامة لتنظيم الإعلام 153754</span><span>الصور عبر <a href="https://unsplash.com/?utm_source=yalla&utm_medium=referral">Unsplash</a>: Ibrahim Abdullah، Ameer Albahouth، سيف الظاهر، Detail .co، Voyage Pro</span></div>
 </div></footer>
 <script>
+{const r=document.documentElement,tg=document.getElementById("tg");try{const t=localStorage.getItem("yt");if(t)r.dataset.theme=t}catch(e){}
+tg.addEventListener("click",()=>{const d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=d?"light":"dark";try{localStorage.setItem("yt",r.dataset.theme)}catch(e){}});}
 {const n=document.getElementById("nav"),b=n.querySelector(".mnu");
 const f=()=>n.classList.toggle("solid",scrollY>60);f();addEventListener("scroll",f,{passive:true});
 b.addEventListener("click",()=>{const o=n.classList.toggle("open");b.setAttribute("aria-expanded",o);document.body.classList.toggle("lock",o)});
