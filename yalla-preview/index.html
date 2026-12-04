@@ -31,7 +31,7 @@ h3{font-size:22px;line-height:1.35;font-weight:700}
 .lead{font-size:clamp(18px,1.6vw,21px);color:var(--soft);max-width:680px;margin-top:14px}
 .chap{display:inline-block;font-size:14px;font-weight:700;background:var(--p);color:#fff;padding:3px 12px;margin-bottom:16px}
 .chap.g{background:var(--g);border:1px solid var(--gb);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.chap.l{background:var(--lime);color:var(--ink)}
+.chap.l{background:var(--lime);color:#14102A}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,56px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;font:700 17px Thmanyah,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,transform .25s,border-color .25s}
 .btn:hover{transform:translateY(-2px)}
@@ -78,14 +78,14 @@ h3{font-size:22px;line-height:1.35;font-weight:700}
 .row{display:flex;gap:12px;flex-wrap:wrap}
 .results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(40px,6vw,72px)}
 .results>div{padding:22px 24px}
-.results b{display:block;font-size:clamp(34px,3.6vw,52px);font-weight:900;line-height:1.05;color:var(--lime)}
+.results b{display:block;white-space:nowrap;font-size:clamp(30px,3.6vw,52px);font-weight:900;line-height:1.05;color:var(--lime)}
 .results span{display:block;font-size:15px;line-height:1.6;color:rgba(255,255,255,.88);margin-top:6px}
 .cr{position:absolute;z-index:3;left:max(5vw,16px);top:96px;font-size:0;display:flex;align-items:center;gap:8px;cursor:pointer;color:rgba(255,255,255,.85)}
 .cr::before{content:"©";display:grid;place-items:center;width:24px;height:24px;font-size:13px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.35)}
 .cr.show,.cr:hover{font-size:11px}.cr a{color:#fff;text-decoration:none}
 
 /* strip */
-.strip{background:var(--lime);color:var(--ink);overflow:hidden;padding-block:18px}
+.strip{background:var(--lime);color:#14102A;overflow:hidden;padding-block:18px}
 .strip .tk{display:flex;gap:48px;width:max-content;animation:mq 30s linear infinite;font-weight:900;font-size:20px}
 .strip .tk span{display:flex;align-items:center;gap:48px;white-space:nowrap}
 .strip .tk span::after{content:"";width:10px;height:10px;background:var(--p)}
@@ -172,6 +172,7 @@ h3{font-size:22px;line-height:1.35;font-weight:700}
 .join{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:var(--deep);color:#fff;padding:clamp(28px,4vw,48px);margin-top:clamp(48px,6vw,80px);position:relative;overflow:hidden}
 .join::before{content:"";position:absolute;left:-120px;bottom:-120px;width:220px;height:220px;border:26px solid var(--lime);opacity:.9}
 .join>*{position:relative}
+@media(max-width:820px){.join::before{display:none}.join{border-right:8px solid var(--lime)}}
 .join h3{font-size:clamp(26px,2.8vw,36px);font-weight:900}
 .join p{color:rgba(255,255,255,.8)}
 
@@ -214,7 +215,7 @@ details p{color:var(--soft);margin-top:10px;font-size:16px}
 .cta p{font-size:19px;margin-top:14px;max-width:560px;color:rgba(255,255,255,.85)}
 .contact{display:grid;gap:12px}
 .contact a,.contact div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;text-decoration:none;font-weight:700;transition:background .25s,transform .25s}
-.contact a:hover{background:var(--lime);color:var(--ink);transform:translateX(-4px)}
+.contact a:hover{background:var(--lime);color:#14102A;transform:translateX(-4px)}
 .contact small{font-weight:400;font-size:14px}
 .contact span{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 
@@ -228,7 +229,7 @@ footer a{text-decoration:none}
 footer a:hover{color:var(--lime)}
 .fso{display:flex;gap:8px;margin-top:18px}
 .fso a{display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(255,255,255,.25);color:#fff;font-size:13px;font-weight:900}
-.fso a:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.fso a:hover{background:var(--lime);color:#14102A;border-color:var(--lime)}
 footer .bot{border-top:1px solid rgba(255,255,255,.14);margin-top:44px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.6)}
 footer .bot a{color:rgba(255,255,255,.75)}
 
@@ -244,8 +245,8 @@ footer .bot a{color:rgba(255,255,255,.75)}
 .nav.open ul{display:flex;flex-direction:column;order:3;width:100%;padding:40px 0 0;margin:0;gap:4px}
 .nav.open ul a{color:#fff!important;font-size:32px;font-weight:900;padding:6px 0;display:block;animation:mi .45s both}
 .nav.open ul li:nth-child(2) a{animation-delay:.05s}.nav.open ul li:nth-child(3) a{animation-delay:.1s}.nav.open ul li:nth-child(4) a{animation-delay:.15s}.nav.open ul li:nth-child(5) a{animation-delay:.2s}.nav.open ul li:nth-child(6) a{animation-delay:.25s}
-.nav.open .mnu{background:var(--lime);border-color:var(--lime)!important;color:var(--ink)!important}
-.nav.open .mnu span{background:transparent}.nav.open .mnu span::before{top:0;transform:rotate(45deg);background:var(--ink)}.nav.open .mnu span::after{top:0;transform:rotate(-45deg);background:var(--ink)}
+.nav.open .mnu{background:var(--lime);border-color:var(--lime)!important;color:#14102A!important}
+.nav.open .mnu span{background:transparent}.nav.open .mnu span::before{top:0;transform:rotate(45deg);background:#14102A}.nav.open .mnu span::after{top:0;transform:rotate(-45deg);background:#14102A}
 .nav.open .mx{display:block;margin-top:30px;padding-top:26px;border-top:1px solid rgba(255,255,255,.15);color:#fff;animation:mi .45s .3s both}
 .mx .btn{width:100%}
 .mx ul{display:grid!important;gap:14px!important;padding:24px 0 0!important;flex-direction:column}
@@ -291,7 +292,7 @@ footer .bot a{color:rgba(255,255,255,.75)}
 <div class="row"><a class="btn lime" href="https://wa.me/966555362696">ابدأ مشروعك معنا</a><a class="btn line" href="#work">شوف أعمالنا</a></div>
 <div class="results">
 <div class="glass"><b class="ltr"><i data-to="21.3" data-d="1" style="font-style:normal">21.3</i>M</b><span>ظهور لحملات مزادات أماثل العقارية خلال 2025</span></div>
-<div class="glass"><b><span class="ltr">+2</span> مليون</b><span>متابع في شبكة يلا ميديا المملوكة لنا</span></div>
+<div class="glass"><b><i class="ltr" style="font-style:normal">+2</i> مليون</b><span>متابع في شبكة يلا ميديا المملوكة لنا</span></div>
 <div class="glass"><b class="ltr"><i data-to="1965" style="font-style:normal">1,965</i></b><span>عميلًا محتملًا لنصل العقارية في شهر واحد</span></div>
 </div>
 </div>
