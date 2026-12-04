@@ -423,3 +423,24 @@ footer .top p{opacity:.8}
 .sl figcaption a{text-decoration:none;color:#fff}
 .sl figcaption:hover,.sl figcaption.show{font-size:11px}
 .sl figcaption:hover::before,.sl figcaption.show::before{font-size:13px}
+/* full-screen mobile menu */
+.mx{display:none}
+@media(max-width:860px){
+.nav.open{position:fixed!important;inset:0;height:100dvh;background:#081530!important;border:0!important;overflow-y:auto;display:flex;flex-direction:column;z-index:60}
+.nav.open .in{align-items:center}
+.nav.open .logo{color:#fff!important}.nav.open .lb{display:none!important}.nav.open .lw{display:inline!important}
+.nav.open ul{position:static!important;display:flex!important;flex-direction:column;background:none!important;border:0!important;padding:36px 0 0!important;margin:0!important;gap:4px!important;order:3;width:100%}
+.nav.open ul a{color:#fff!important;font-size:30px!important;font-weight:900;border:0!important;padding:8px 0!important;animation:mi .45s both}
+.nav.open ul li:nth-child(2) a{animation-delay:.05s}.nav.open ul li:nth-child(3) a{animation-delay:.1s}.nav.open ul li:nth-child(4) a{animation-delay:.15s}.nav.open ul li:nth-child(5) a{animation-delay:.2s}
+.nav.open .in{flex-wrap:wrap}
+.nav.open .mnu{background:var(--blue);border-color:var(--blue)!important;color:#fff!important}
+.nav.open .mnu span{background:transparent}.nav.open .mnu span::before{top:0;transform:rotate(45deg);background:#fff}.nav.open .mnu span::after{top:0;transform:rotate(-45deg);background:#fff}
+.nav.open .mx{display:block;margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.15);animation:mi .45s .25s both}
+.nav.open .mx .btn{background:var(--blue);color:#fff;border-color:var(--blue);font-size:17px;padding:14px 26px}
+.mxs{display:flex;gap:10px;margin-top:22px}
+.mxs a{display:grid;place-items:center;width:46px;height:46px;border:1px solid rgba(255,255,255,.3)}
+.mxs svg{width:20px;height:20px}
+.mx p{color:rgba(255,255,255,.6);margin-top:18px;font-size:14px}
+}
+@keyframes mi{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+body.lock{overflow:hidden}
