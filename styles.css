@@ -564,3 +564,10 @@ body.lock .fwa,body.lock .totop{display:none}
 .ch1{left:14%;bottom:-12%}
 @media(max-width:600px){.ch1{left:auto;right:30%;bottom:-14%}.fi3{left:0;bottom:auto;top:52%}}
 @media(max-width:600px){.ch1{display:none}}
+/* support */
+.supc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sc{display:flex;flex-direction:column;gap:8px;padding:26px;background:var(--card);color:var(--ink);text-decoration:none;border-top:4px solid var(--blue);transition:transform .3s}
+@media(hover:hover){.sc:hover{transform:translateY(-4px)}}
+.sc b{font-size:20px}.sc span{font-size:17px;font-weight:700;color:var(--blue)}.sc small{color:var(--soft)}
+@media(max-width:860px){.supc{grid-template-columns:minmax(0,1fr)}}
+.sc{background:none;padding:18px 0 0;border-top:3px solid var(--blue)}
