@@ -120,7 +120,7 @@ document.querySelectorAll('.tgl').forEach(function(b){b.addEventListener('click'
 /* whatsapp collab form */
 (function(){var f=document.getElementById('waForm');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var n=f.n.value.trim();if(!n){f.n.focus();f.n.classList.add('err');return}f.n.classList.remove('err');
 var t='السلام عليكم، أبي أتعاون مع يلا نسافر\nالاسم: '+n+(f.o.value.trim()?'\nالجهة: '+f.o.value.trim():'')+'\nنوع التعاون: '+f.t.value+(f.m.value.trim()?'\nالتفاصيل: '+f.m.value.trim():'');
-window.open('https://wa.me/966555362696?text='+encodeURIComponent(t),'_blank','noopener')})})();
+window.open('https://wa.me/966558042707?text='+encodeURIComponent(t),'_blank','noopener')})})();
 /* blog filter */
 (function(){var c=document.querySelector('.bchips');if(!c)return;c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;c.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});var f=b.dataset.f;document.querySelectorAll('.bgrid .bcard').forEach(function(a){a.style.display=(f==='all'||a.dataset.c===f)?'':'none'})})})();
 /* to top */
