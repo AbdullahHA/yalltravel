@@ -589,3 +589,6 @@ body.lock .fwa,body.lock .totop{display:none}
 .pbtn{margin-top:10px;background:var(--sun);color:#141A33;font-weight:800;padding:9px 18px;font-size:14px}
 .ach0{right:6%;top:12%;rotate:6deg}.ach1{left:4%;bottom:14%;rotate:-5deg;background:#fff;color:#1359D3}
 @media(max-width:860px){.appg{grid-template-columns:minmax(0,1fr)}.appph{min-height:380px;order:-1}.appf{grid-template-columns:1fr}}
+.aic,.acard:hover .aic{background:none!important;color:#1359D3;width:auto!important;height:auto!important;place-items:start}
+.aic svg{width:40px;height:40px}
+[data-theme=dark] .aic{color:#5b8cff}
