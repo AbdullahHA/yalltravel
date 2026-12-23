@@ -131,3 +131,5 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var h=f.closest
 if(matchMedia('(hover:hover)').matches){h.addEventListener('mousemove',function(e){var r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;f.style.setProperty('--mx',(x*-18).toFixed(1)+'px');f.style.setProperty('--my',(y*-14).toFixed(1)+'px')});h.addEventListener('mouseleave',function(){f.style.setProperty('--mx','0px');f.style.setProperty('--my','0px')})}
 var t=0;addEventListener('scroll',function(){if(t)return;t=requestAnimationFrame(function(){t=0;var v=Math.min(1,Math.max(0,scrollY/(h.offsetHeight*.8)));f.style.setProperty('--sp',v.toFixed(3))})},{passive:true});
 f.querySelectorAll('.fc').forEach(function(c,i){c.style.setProperty('--k',(0.6+i*.25).toFixed(2))})})();
+/* clean URL in address bar */
+(()=>{const p=location.pathname,c=p.replace(/\/index\.html$/,'/').replace(/\.html$/,'');if(c!==p&&!/404/.test(p))history.replaceState(null,'',c+location.search+location.hash)})();

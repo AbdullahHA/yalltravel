@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://travel.yalla.com.sa/about</loc></url>
 <url><loc>https://travel.yalla.com.sa/accounts</loc></url>
 <url><loc>https://travel.yalla.com.sa/alula</loc></url>
 <url><loc>https://travel.yalla.com.sa/bahrain</loc></url>
@@ -22,6 +23,7 @@
 <url><loc>https://travel.yalla.com.sa/privacy</loc></url>
 <url><loc>https://travel.yalla.com.sa/qatar</loc></url>
 <url><loc>https://travel.yalla.com.sa/support</loc></url>
+<url><loc>https://travel.yalla.com.sa/terms</loc></url>
 <url><loc>https://travel.yalla.com.sa/tunisia</loc></url>
 <url><loc>https://travel.yalla.com.sa/uae</loc></url>
 </urlset>

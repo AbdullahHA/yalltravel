@@ -592,3 +592,4 @@ body.lock .fwa,body.lock .totop{display:none}
 .aic,.acard:hover .aic{background:none!important;color:#1359D3;width:auto!important;height:auto!important;place-items:start}
 .aic svg{width:40px;height:40px}
 [data-theme=dark] .aic{color:#5b8cff}
+footer .bot.lg{margin-top:10px;padding-top:0;border-top:0;font-size:13px;opacity:.7}
