@@ -571,3 +571,21 @@ body.lock .fwa,body.lock .totop{display:none}
 .sc b{font-size:20px}.sc span{font-size:17px;font-weight:700;color:var(--blue)}.sc small{color:var(--soft)}
 @media(max-width:860px){.supc{grid-template-columns:minmax(0,1fr)}}
 .sc{background:none;padding:18px 0 0;border-top:3px solid var(--blue)}
+/* app band */
+.appb{background:linear-gradient(135deg,#1359D3 0%,#141A33 70%);color:#fff;overflow:hidden}
+.appg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:center}
+.appb h2{color:#fff}.appb .lead{color:rgba(255,255,255,.85)}
+.appf{list-style:none;margin:24px 0 30px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.appf li{padding:14px 0;border-top:1px solid rgba(255,255,255,.2);display:grid;gap:4px}
+.appf b{font-size:18px;color:var(--sun)}.appf span{color:rgba(255,255,255,.82);font-size:15px}
+.asb{display:inline-flex;align-items:center;gap:12px;background:#000;color:#fff;text-decoration:none;padding:10px 22px 10px 26px;border:1px solid rgba(255,255,255,.35);transition:transform .25s}
+@media(hover:hover){.asb:hover{transform:translateY(-3px)}}
+.asb span{display:grid;line-height:1.15;text-align:right}.asb small{font-size:12px;opacity:.85}.asb b{font-size:22px;font-family:-apple-system,system-ui,sans-serif;letter-spacing:-.3px}
+.appph{position:relative;display:grid;place-items:center;min-height:460px}
+.ph{width:min(250px,62vw);aspect-ratio:9/19;background:#0b0f22;border-radius:38px;padding:10px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 2px rgba(255,255,255,.15);rotate:-6deg;animation:floaty 6s ease-in-out infinite}
+.phs{height:100%;border-radius:30px;background:linear-gradient(180deg,#2956CC,#1359D3 55%,#0e3f9c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px}
+.phs img{width:70px}.phs b{font-size:22px}
+.phs i{display:block;width:80%;height:12px;background:rgba(255,255,255,.22)}.phs i:nth-of-type(2){width:60%}.phs i:nth-of-type(3){width:70%}
+.pbtn{margin-top:10px;background:var(--sun);color:#141A33;font-weight:800;padding:9px 18px;font-size:14px}
+.ach0{right:6%;top:12%;rotate:6deg}.ach1{left:4%;bottom:14%;rotate:-5deg;background:#fff;color:#1359D3}
+@media(max-width:860px){.appg{grid-template-columns:minmax(0,1fr)}.appph{min-height:380px;order:-1}.appf{grid-template-columns:1fr}}
