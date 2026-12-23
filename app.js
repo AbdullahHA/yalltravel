@@ -90,7 +90,7 @@ if(cal){const tabs=$("#calTabs"),list=$("#calList");
 const xh=document.querySelector(".xhero:not(.dx)");
 if(xh){const sl=[...xh.querySelectorAll(".sl")],cap=$("#xCap");let i=0;
  const load=f=>{const im=f.querySelector("img");if(im.dataset.src){im.src=im.dataset.src;im.removeAttribute("data-src")}};
- const show=n=>{load(sl[n]);load(sl[(n+1)%sl.length]);sl.forEach((f,k)=>f.classList.toggle("on",k===n));if(cap){cap.href=sl[n].dataset.k+".html";cap.querySelector("b").textContent=sl[n].dataset.n}};
+ const show=n=>{load(sl[n]);load(sl[(n+1)%sl.length]);sl.forEach((f,k)=>f.classList.toggle("on",k===n));if(cap){cap.href="/"+sl[n].dataset.k;cap.querySelector("b").textContent=sl[n].dataset.n}};
  sl.forEach(f=>f.querySelector("img").addEventListener("error",()=>{f.remove()}));
  addEventListener("load",()=>load(sl[1]));
  if(sl.length>1&&!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{const L=xh.querySelectorAll(".sl");if(!L.length){xh.classList.add("noimg");return}sl.length=0;sl.push(...L);i=(i+1)%sl.length;show(i)},6000);}
